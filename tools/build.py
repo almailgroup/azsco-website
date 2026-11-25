@@ -12,6 +12,11 @@ LANGS = ("en", "ar")
 
 PHONE = "(+965) 1808606"
 PHONE_HREF = "+9651808606"
+# Second line. Shown in the top bar next to the first, sharing its country
+# code, so PHONE_2_LOCAL is what is printed and PHONE_2_HREF is what is dialled.
+PHONE_2 = "(+965) 50808606"
+PHONE_2_LOCAL = "50808606"
+PHONE_2_HREF = "+96550808606"
 EMAIL = "info@azsco.com"          # general enquiries
 EMAIL_SALES = "sales@azsco.com"   # sales and quotations
 MAPS_URL = "https://maps.app.goo.gl/BN2Byxt6BCJ62XV26"
@@ -1231,7 +1236,8 @@ def header(lang, fname):
   <div class="wrap">
     <ul class="topbar-list">
       <li class="hide-sm">{I["pin"]}<a href="{MAPS_URL}" target="_blank" rel="noopener noreferrer" aria-label="{t(UI["map_label"], lang)}">{t(ADDRESS_1L, lang)}</a></li>
-      <li>{I["phone"]}<a href="tel:{PHONE_HREF}" dir="ltr">{PHONE}</a></li>
+      <li>{I["phone"]}<span dir="ltr"><a href="tel:{PHONE_HREF}">{PHONE}</a>
+          &middot; <a href="tel:{PHONE_2_HREF}">{PHONE_2_LOCAL}</a></span></li>
       <li class="hide-md">{I["mail"]}<a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a></li>
       <li class="hide-md">{I["clock"]}<span>{t(RESPONSE_24, lang)}</span></li>
     </ul>
@@ -2205,15 +2211,18 @@ def build_products(lang):
     </div>
     <p class="center product-empty" data-product-empty hidden>{t(P["empty"], lang)}</p>''')
 
+    # The banner directly above already names the page and says what it is for,
+    # so a second heading and a lead paragraph here only pushed the products
+    # below the fold. The heading stays for the document outline -- the cards
+    # are h3 and must not hang off the h1 -- but it is not shown twice.
+    # The positioning line moves below the grid, where it reads as a closing
+    # note rather than something to get past.
     body = banner(lang, t(P["banner_h"], lang), t(P["banner_p"], lang), t(P["crumb"], lang)) + f'''
-<section class="section">
+<section class="section section--tight">
   <div class="wrap">
-    <div class="sec-head center reveal">
-      <p class="eyebrow">{t(P["eyebrow"], lang)}</p>
-      <h2>{t(P["h2"], lang)}</h2>
-      <p>{t(P["lead"], lang)}</p>
-    </div>{filter_bar}
+    <h2 class="visually-hidden">{t(P["h2"], lang)}</h2>{filter_bar}
     {grid}
+    <p class="center product-lead reveal">{t(P["lead"], lang)}</p>
   </div>
 </section>
 

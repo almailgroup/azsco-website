@@ -1008,6 +1008,14 @@ a,button,input,select,textarea,summary,.mobile-bar a,.chat-launcher{
   body{color:#000}
 }
 
+/* The listing's filter bar is the first thing under the banner, so it does not
+   need the gap a section heading would have left above it. */
+.filter-bar:first-child,
+.visually-hidden + .filter-bar{margin-top:0}
+.product-lead{
+  max-width:760px;margin:56px auto 0;color:var(--body);font-size:1.02rem;
+}
+
 /* --- product extras: badge, model, gallery, datasheet button ------------- */
 .product-badge{
   position:absolute;top:14px;inset-inline-end:14px;z-index:2;
