@@ -123,6 +123,13 @@ li{margin-bottom:.45em}
 .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 
 .center{text-align:center}
+
+/* The browser's own [hidden] rule is the weakest there is, so any component
+   that declares a display of its own silently ignores it. The product filter
+   hides cards by setting the attribute, and .product-card{display:flex} was
+   winning -- the category chips set hidden on ten cards and all sixteen
+   stayed on screen. One rule here covers every component, present and future. */
+[hidden]{display:none !important}
 .lead{font-size:1.12rem;line-height:1.8}
 
 /* ---------- section heading ---------- */
@@ -888,6 +895,8 @@ li{margin-bottom:.45em}
 
   .section{padding:52px 0}
   .section--tight{padding:44px 0}
+  .page-head{padding-top:30px}
+  .page-head h1{margin-bottom:26px}
   .sec-head{margin-bottom:30px}
   .sec-head p{font-size:1rem}
 
@@ -1014,6 +1023,22 @@ a,button,input,select,textarea,summary,.mobile-bar a,.chat-launcher{
 .visually-hidden + .filter-bar{margin-top:0}
 .product-lead{
   max-width:760px;margin:56px auto 0;color:var(--body);font-size:1.02rem;
+}
+
+/* --- products index head ------------------------------------------------
+   The catalogue page opens on the products themselves, so it carries a
+   compact light head in place of the dark page banner: the breadcrumb trail
+   and the one h1, and nothing to scroll past. The crumbs are styled for a
+   dark surface elsewhere, so they are re-coloured for white here. */
+.page-head{padding-top:42px}
+.page-head .crumbs{justify-content:center;margin:0 0 14px;color:var(--muted)}
+.page-head .crumbs a{color:var(--muted)}
+.page-head .crumbs a:hover{color:var(--accent-strong)}
+.page-head .crumbs li+li::before{color:rgba(20,20,20,.28)}
+.page-head .crumbs [aria-current]{color:var(--ink);font-weight:600}
+.page-head h1{
+  text-align:center;font-size:clamp(1.9rem,4.2vw,2.7rem);
+  line-height:1.08;margin:0 0 32px;
 }
 
 /* --- product extras: badge, model, gallery, datasheet button ------------- */

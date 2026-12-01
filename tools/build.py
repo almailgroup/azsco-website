@@ -1029,6 +1029,9 @@ PRODUCTS_PAGE = {
               "المنتجات الأمنية | أزسكو للأمن الكويت"),
     "desc": ("Security systems supplied, installed and monitored by AZSCO in Kuwait — surveillance cameras, fire alarms and intruder detection, with 24/7 response.",
              "أنظمة أمنية توردها أزسكو وتركّبها وتراقبها في الكويت — كاميرات مراقبة وإنذار حريق وكشف تسلّل، مع استجابة على مدار الساعة."),
+    # banner_h is the page h1. banner_p and eyebrow are not rendered: this page
+    # dropped its dark banner so the catalogue starts at the top. Both are kept
+    # so the copy is here if a subtitle is ever wanted back.
     "banner_h": ("Security Products", "المنتجات الأمنية"),
     "banner_p": ("Systems we supply, install and monitor — specified around your premises and connected to our Central Operations Room.",
                  "أنظمة نوردها ونركّبها ونراقبها — تُحدَّد بما يناسب منشأتك وتُربط بغرفة العمليات المركزية لدينا."),
@@ -2211,15 +2214,21 @@ def build_products(lang):
     </div>
     <p class="center product-empty" data-product-empty hidden>{t(P["empty"], lang)}</p>''')
 
-    # The banner directly above already names the page and says what it is for,
-    # so a second heading and a lead paragraph here only pushed the products
-    # below the fold. The heading stays for the document outline -- the cards
-    # are h3 and must not hang off the h1 -- but it is not shown twice.
-    # The positioning line moves below the grid, where it reads as a closing
-    # note rather than something to get past.
-    body = banner(lang, t(P["banner_h"], lang), t(P["banner_p"], lang), t(P["crumb"], lang)) + f'''
-<section class="section section--tight">
+    # The catalogue IS this page, so it opens on the products rather than on a
+    # dark banner to be scrolled past. The two things that banner carried and
+    # the page still needs -- the breadcrumb trail and the single h1 -- move
+    # into a compact light head directly above the filters, which costs about
+    # a fifth of the height. The h2 stays hidden for the document outline: the
+    # cards are h3 and must not hang straight off the h1. The positioning line
+    # stays below the grid, where it reads as a closing note.
+    body = f'''
+<section class="section section--tight page-head">
   <div class="wrap">
+    <ul class="crumbs">
+      <li><a href="{link(lang, "index.html")}">{t(UI["home"], lang)}</a></li>
+      <li aria-current="page">{t(P["crumb"], lang)}</li>
+    </ul>
+    <h1>{t(P["banner_h"], lang)}</h1>
     <h2 class="visually-hidden">{t(P["h2"], lang)}</h2>{filter_bar}
     {grid}
     <p class="center product-lead reveal">{t(P["lead"], lang)}</p>
